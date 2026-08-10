@@ -1,0 +1,30 @@
+# Android Studio
+.idea/
+*.iml
+
+# Local config
+local.properties
+
+# Memory dump
+*.hprof
+
+# Native build
+.cxx/
+.externalNativeBuild/
+
+# Build files
+.gradle/
+build/
+app/build/
+
+# Release
+release/
+
+# Keys
+*.jks
+*.keystore
+android key
+
+# Backup
+*.zip
+AYC3_fix_files/

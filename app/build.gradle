@@ -1,0 +1,92 @@
+plugins {
+    // 应用 Android 应用程序插件
+    id 'com.android.application'
+    // 应用 Kotlin Android 插件
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    // 定义应用的唯一命名空间，通常与包名一致
+    namespace 'org.tvp.kirikiri2'
+    // 编译 SDK 版本：使用 Android 15 (API 35) 进行编译
+    compileSdk 35
+
+    defaultConfig {
+        // 应用的唯一标识符 (Package Name)
+        applicationId "org.tvp.kirikiri2"
+        // 最低支持的 Android 版本：Android 5.0 (API 21)
+        minSdk 21
+        // 目标 Android 版本：针对 Android 15 进行优化
+        targetSdk 35
+        // 应用版本号，用于应用商店更新判断
+        versionCode 1
+        // 应用版本名称，展示给用户看
+        versionName "1.0"
+
+        // 设置测试运行器
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            // 发布版本是否开启代码混淆/压缩 (false 表示不开启，方便调试)
+            minifyEnabled false
+            // 混淆规则文件配置
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        // 设置 Java 源码兼容性为 Java 17
+        sourceCompatibility JavaVersion.VERSION_17
+        // 设置 Java 目标字节码兼容性为 Java 17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        // 设置 Kotlin 编译后的 JVM 目标版本为 17
+        jvmTarget = '17'
+    }
+
+    // 打包选项配置
+    packaging {
+        jniLibs {
+            // 启用旧版打包模式，兼容 SDL2、FFmpeg 等 Native 库
+            useLegacyPackaging = true
+        }
+        resources {
+            // 打包时排除以下元数据文件，防止多库合并时发生冲突
+            excludes += [
+                    'META-INF/DEPENDENCIES',
+                    'META-INF/LICENSE',
+                    'META-INF/NOTICE'
+            ]
+        }
+    }
+}
+
+dependencies {
+    // AndroidX 核心 KTX 扩展库 (Kotlin 专用)
+    implementation 'androidx.core:core-ktx:1.15.0'
+    // AndroidX AppCompat 库 (提供 AppCompatActivity 等兼容组件)
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    // Google Material Design 组件库
+    implementation 'com.google.android.material:material:1.12.0'
+    // ConstraintLayout 布局库
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+
+    // ✅ 现代网络栈 (替代已废弃的 android-async-http)
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+
+    // 兼容旧版 Cocos2dx 网络代码
+    implementation 'com.loopj.android:android-async-http:1.4.11'
+
+    // 单元测试依赖
+    testImplementation 'junit:junit:4.13.2'
+    // Android 仪器测试依赖
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

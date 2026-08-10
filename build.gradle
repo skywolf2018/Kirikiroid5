@@ -1,0 +1,31 @@
+// 这是项目根目录的 build.gradle 文件
+
+buildscript {
+    ext {
+        kotlin_version = '2.2.21'
+    }
+    repositories {
+        // 使用阿里云镜像加速下载
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+    }
+    dependencies {
+        // 升级 AGP 版本至 8.13.2，以兼容 Gradle 8.13
+        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        // 所有模块的依赖也使用阿里云镜像
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
