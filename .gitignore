@@ -45,6 +45,7 @@ Thumbs.db
 # 忽略 APK 文件
 *.apk
 *.ap_
+!/releases/*.apk
 
 # 忽略 Java 编译产物
 *.class
