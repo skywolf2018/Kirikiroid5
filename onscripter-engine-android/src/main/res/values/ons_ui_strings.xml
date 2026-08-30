@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ons_ui_text_cate">文本设定</string>
+    <string name="ons_ui_font_scaling_title">字体大小缩放</string>
+    <string name="ons_ui_font_scaling_summary">调整游戏内文本文字的大小。预览效果可能与游戏中的字体及其大小有偏差。</string>
+    <string name="ons_ui_font_scaling_sample">中文 日本語</string>
+    <string name="ons_ui_render_cate">显示</string>
+    <string name="ons_ui_outline_title">渲染文字描边</string>
+    <string name="ons_ui_outline_summary">为所有文字描边以方便阅读。</string>
+    <string name="ons_ui_playback_cate">回放</string>
+    <string name="ons_ui_hq_audio_title">使用高品质音频</string>
+    <string name="ons_ui_controls_cate">控制按键</string>
+    <string name="ons_ui_always_rails_summary">关闭后自动隐藏两侧按键，从边缘滑入可暂时呼出。</string>
+    <string name="ons_ui_window_cate">画面</string>
+    <string name="ons_ui_window_fit">适应（保留黑边）</string>
+    <string name="ons_ui_window_crop">裁切铺满</string>
+    <string name="ons_ui_window_stretch">拉伸铺满</string>
+    <string name="ons_ui_always_rails">始终显示按键</string>
+    <string name="ons_ui_save">存档</string>
+    <string name="ons_ui_load">读档</string>
+</resources>

@@ -16,6 +16,9 @@
 # Cursor 本地
 /.cursor/
 
+# 子目录里原先的独立 git 元数据（源码已并入本仓库）
+/onscripter-engine-android/.git.nested/
+
 # 忽略本地配置文件
 /local.properties
 .gradle/
