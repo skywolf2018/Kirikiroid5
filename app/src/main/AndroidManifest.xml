@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:installLocation="auto">
+
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="false" />
+    <uses-feature
+        android:glEsVersion="0x20000"
+        android:required="false" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:resizeable="true" />
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".KR2App"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:appCategory="game"
+        android:resizeableActivity="true"
+        android:maxAspectRatio="3.1"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:extractNativeLibs="true"
+        android:enableOnBackInvokedCallback="false"
+        tools:targetApi="33">
+
+        <meta-data
+            android:name="android.app.lib_name"
+            android:value="game" />
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="3.1" />
+        <meta-data
+            android:name="android.notch_support"
+            android:value="true" />
+        <meta-data
+            android:name="notch.config"
+            android:value="portrait|landscape" />
+
+        <activity
+            android:name=".permissioncheck"
+            android:theme="@style/LauncherTheme"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorPortrait"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".FileBrowserActivity"
+            android:theme="@style/LauncherTheme"
+            android:label="@string/app_name"
+            android:screenOrientation="sensorPortrait"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false" />
+
+        <activity
+            android:name=".EngineSettingsActivity"
+            android:theme="@style/LauncherTheme"
+            android:label="@string/engine_settings_title"
+            android:screenOrientation="sensorPortrait"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:exported="false" />
+
+        <activity
+            android:name=".GamePathSettingsActivity"
+            android:theme="@style/LauncherTheme"
+            android:label="@string/game_path_settings"
+            android:screenOrientation="sensorPortrait"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:exported="false" />
+
+        <activity
+            android:name=".AboutActivity"
+            android:theme="@style/LauncherTheme"
+            android:label="@string/about_settings"
+            android:screenOrientation="sensorPortrait"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:exported="false" />
+
+        <activity
+            android:name=".Kirikiroid2"
+            android:theme="@style/EngineTheme"
+            android:label="@string/app_name"
+            android:process=":kirikiri"
+            android:resizeableActivity="false"
+            android:maxAspectRatio="3.1"
+            android:supportsPictureInPicture="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:windowSoftInputMode="adjustPan"
+            android:hardwareAccelerated="true"
+            android:exported="false" />
+
+        <activity
+            android:name=".OnscripterActivity"
+            android:theme="@style/EngineTheme"
+            android:label="@string/app_name"
+            android:process=":onscripter"
+            android:resizeableActivity="false"
+            android:maxAspectRatio="3.1"
+            android:supportsPictureInPicture="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:exported="false" />
+
+    </application>
+</manifest>

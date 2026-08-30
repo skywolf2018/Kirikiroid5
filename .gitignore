@@ -1,0 +1,51 @@
+# 忽略构建输出目录
+/build/
+/app/build/
+/onscripter-engine-android/build/
+
+# 手机拉下来的游戏资源（版权内容，不入库）
+/extracted-ons/
+
+# 旧引擎快照（不参与当前编译）
+/backup/
+/backup-onscripter-20161102/
+/backup-onscripter-engine-20161102/
+/_onscripter_backup_20161102/
+/tmp-check/
+
+# Cursor 本地
+/.cursor/
+
+# 忽略本地配置文件
+/local.properties
+.gradle/
+
+# 忽略 IDE 生成的文件
+# Android Studio
+.idea/
+*.iml
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Visual Studio Code
+.vscode/
+
+# 忽略操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# 忽略日志文件
+*.log
+
+# 忽略 APK 文件
+*.apk
+*.ap_
+
+# 忽略 Java 编译产物
+*.class
+
+# 忽略 NDK 生成的文件
+obj/
+libs/

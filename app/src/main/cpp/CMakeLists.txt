@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(engine_entry C)
+add_library(engine_entry SHARED engine_entry.c)
+find_library(log-lib log)
+target_link_libraries(engine_entry ${log-lib} dl)
+if (ANDROID)
+    target_link_options(engine_entry PRIVATE "-Wl,-z,max-page-size=16384")
+endif()

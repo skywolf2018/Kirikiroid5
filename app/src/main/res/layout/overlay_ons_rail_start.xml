@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ons_rail_start"
+    android:layout_width="56dp"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ons_rail_start"
+    android:clickable="false"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/ons_exit"
+            style="@style/OnsHudIconButton"
+            android:contentDescription="@string/ons_hud_exit"
+            android:src="@drawable/ic_ons_close" />
+
+        <TextView
+            style="@style/OnsHudCaption"
+            android:text="@string/ons_hud_exit" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/ons_page"
+            style="@style/OnsHudIconButton"
+            android:contentDescription="@string/ons_hud_page"
+            android:src="@drawable/ic_ons_sprint" />
+
+        <TextView
+            style="@style/OnsHudCaption"
+            android:text="@string/ons_hud_page" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/ons_skip"
+            style="@style/OnsHudIconButton"
+            android:contentDescription="@string/ons_hud_skip"
+            android:src="@drawable/ic_ons_skip" />
+
+        <TextView
+            style="@style/OnsHudCaption"
+            android:text="@string/ons_hud_skip" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/ons_auto"
+            style="@style/OnsHudIconButton"
+            android:contentDescription="@string/ons_hud_auto"
+            android:src="@drawable/ic_ons_auto" />
+
+        <TextView
+            style="@style/OnsHudCaption"
+            android:text="@string/ons_hud_auto" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="4dp"
+        android:background="#FFFFFF">
+
+        <ImageView
+            android:id="@+id/engine_settings_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/engine_settings_title"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_home" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/home_screen_pad"
+            android:paddingTop="@dimen/home_screen_pad"
+            android:paddingRight="@dimen/home_screen_pad"
+            android:paddingBottom="@dimen/home_screen_pad">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_game_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp">
+
+                <Button
+                    android:id="@+id/engine_settings_back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_home_outline"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:minWidth="64dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/engine_settings_back"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/engine_settings_title"
+                    android:textColor="#111111"
+                    android:textSize="@dimen/home_start_text"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/engine_settings_about"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_home_outline"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:minWidth="64dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/about_settings"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/engine_settings_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_settings_panel">
+
+                <LinearLayout
+                    android:id="@+id/engine_settings_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="24dp" />
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

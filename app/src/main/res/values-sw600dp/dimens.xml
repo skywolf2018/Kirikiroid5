@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="home_screen_pad">24dp</dimen>
+    <dimen name="home_title_size">28sp</dimen>
+    <dimen name="home_subtitle_size">15sp</dimen>
+    <dimen name="home_button_text">17sp</dimen>
+    <dimen name="home_start_text">20sp</dimen>
+</resources>

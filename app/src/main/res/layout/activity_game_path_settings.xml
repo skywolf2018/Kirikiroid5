@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="4dp"
+        android:background="#FFFFFF">
+
+        <ImageView
+            android:id="@+id/game_path_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/game_path_settings"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_home" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/home_screen_pad"
+            android:paddingTop="@dimen/home_screen_pad"
+            android:paddingRight="@dimen/home_screen_pad"
+            android:paddingBottom="@dimen/home_screen_pad">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_game_card"
+                android:orientation="vertical"
+                android:paddingLeft="10dp"
+                android:paddingTop="8dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/game_path_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_home_outline"
+                        android:elevation="0dp"
+                        android:foreground="@null"
+                        android:minHeight="44dp"
+                        android:minWidth="64dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/engine_settings_back"
+                        android:textAllCaps="false"
+                        android:textColor="#111111"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/game_path_settings"
+                        android:textColor="#111111"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/game_path_about"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_home_outline"
+                        android:elevation="0dp"
+                        android:foreground="@null"
+                        android:minHeight="44dp"
+                        android:minWidth="64dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/about_settings"
+                        android:textAllCaps="false"
+                        android:textColor="#111111"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/game_path_selected"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#111111"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/game_path_dir_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="middle"
+                    android:singleLine="true"
+                    android:textColor="#333333"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/game_path_change_bg"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_home_start"
+                        android:elevation="0dp"
+                        android:foreground="@null"
+                        android:minHeight="40dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/game_path_change_bg"
+                        android:textAllCaps="false"
+                        android:textColor="#111111"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/game_path_reset_bg"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_home_outline"
+                        android:elevation="0dp"
+                        android:foreground="@null"
+                        android:minHeight="40dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/game_path_reset_bg"
+                        android:textAllCaps="false"
+                        android:textColor="#111111"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/game_path_parent"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_home_outline"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/file_browser_parent"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/game_path_scan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_home_start"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/file_browser_scan"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/game_path_use_current"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_home_outline"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/game_path_use_current"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/game_path_file_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_settings_panel"
+                android:clipToPadding="false"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="0dp"
+                android:listSelector="@android:color/transparent"
+                android:descendantFocusability="blocksDescendants"
+                android:paddingLeft="8dp"
+                android:paddingTop="4dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/game_path_empty"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_settings_panel"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="@string/file_browser_empty"
+                android:textColor="#333333"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/game_path_clear"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_home_outline"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/game_path_clear"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/game_path_engine"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_home_start"
+                    android:elevation="0dp"
+                    android:foreground="@null"
+                    android:minHeight="44dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/file_browser_engine_settings"
+                    android:textAllCaps="false"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
