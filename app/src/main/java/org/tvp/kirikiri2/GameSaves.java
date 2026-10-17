@@ -20,6 +20,7 @@ public final class GameSaves {
     private static final String TAG = "GameSaves";
     private static final String PUBLIC_DIR = "Youming";
     private static final String SAVES = "saves";
+    private static final String STAMP = ".ym_prepared";
     private static volatile String krkrWritableOverride;
 
     private GameSaves() {}
@@ -38,7 +39,10 @@ public final class GameSaves {
 
     public static File prepareOns(Context context, File gameDir) {
         File dir = dirFor(context, "ons", gameDir);
-        migrateOns(gameDir, dir);
+        if (!hasStamp(dir)) {
+            migrateOns(gameDir, dir);
+            writeStamp(dir);
+        }
         return dir;
     }
 
@@ -50,15 +54,31 @@ public final class GameSaves {
         File dir = dirFor(context, "krkr", gameDir);
         File from = gameDir == null ? null : new File(gameDir, "savedata");
         File to = new File(dir, "savedata");
-        if (from != null && from.isDirectory() && !isSymlink(from)) {
-            copyTreeIfAbsent(from, to);
-        } else {
+        if (!hasStamp(dir)) {
+            if (from != null && from.isDirectory() && !isSymlink(from)) {
+                copyTreeIfAbsent(from, to);
+            } else {
+                to.mkdirs();
+            }
+            writeStamp(dir);
+        } else if (!to.isDirectory()) {
             to.mkdirs();
         }
         redirectSavedata(gameDir, to);
         linkSidecars(gameDir, dir);
         krkrWritableOverride = dir.getAbsolutePath();
         return dir;
+    }
+
+    private static boolean hasStamp(File dir) {
+        return dir != null && new File(dir, STAMP).isFile();
+    }
+
+    private static void writeStamp(File dir) {
+        if (dir == null) {
+            return;
+        }
+        AppFiles.writeUtf8(new File(dir, STAMP), "1");
     }
 
     static File dirFor(Context context, String engine, File gameDir) {

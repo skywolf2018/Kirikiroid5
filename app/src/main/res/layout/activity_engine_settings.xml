@@ -63,21 +63,6 @@
                     android:textColor="#111111"
                     android:textSize="@dimen/home_start_text"
                     android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/engine_settings_about"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_outline"
-                    android:elevation="0dp"
-                    android:foreground="@null"
-                    android:minHeight="44dp"
-                    android:minWidth="64dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/about_settings"
-                    android:textAllCaps="false"
-                    android:textColor="#111111"
-                    android:textStyle="bold" />
             </LinearLayout>
 
             <ScrollView

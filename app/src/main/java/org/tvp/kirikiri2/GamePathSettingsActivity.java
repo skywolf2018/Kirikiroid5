@@ -87,7 +87,6 @@ public class GamePathSettingsActivity extends Activity {
         }
 
         findViewById(R.id.game_path_back).setOnClickListener(v -> finish());
-        findViewById(R.id.game_path_about).setOnClickListener(v -> AboutApp.open(this));
         findViewById(R.id.game_path_change_bg).setOnClickListener(v -> pickBackground());
         findViewById(R.id.game_path_reset_bg).setOnClickListener(v -> resetBackground());
         parentBtn.setOnClickListener(v -> goParent());
@@ -349,6 +348,10 @@ public class GamePathSettingsActivity extends Activity {
             EngineBoot.setPinnedGame(this, folder, row.file.getName());
             Toast.makeText(this, R.string.game_path_saved, Toast.LENGTH_SHORT).show();
             refreshSelected();
+            return;
+        }
+        if (row.game && row.file.isDirectory()) {
+            confirmPin(row.file);
             return;
         }
         if (row.file.isDirectory()) {

@@ -10,8 +10,6 @@ import android.os.Build;
 import android.os.Process;
 import android.os.SystemClock;
 import android.util.Log;
-import android.widget.Toast;
-
 import org.json.JSONObject;
 import org.libsdl.app.SDLActivity;
 
@@ -23,6 +21,9 @@ final class EngineBoot {
     static final String EXTRA_PATH = "org.tvp.kirikiri2.STARTUP_PATH";
     static final String EXTRA_SETTINGS = "org.tvp.kirikiri2.SETTINGS_ONLY";
     static final String EXTRA_DIR = "org.tvp.kirikiri2.SETTINGS_DIR";
+    static final String EXTRA_BOOT_FAIL = "org.tvp.kirikiri2.BOOT_FAIL";
+    static final String EXTRA_BOOT_DETAIL = "org.tvp.kirikiri2.BOOT_DETAIL";
+    private static final String CRASH_FILE = "last_crash.txt";
     private static final String PREFS = "KR2";
     private static final String KEY_STARTUP_PREFIX = "startup_file:";
     private static final String KEY_STARTUP_GLOBAL_NAME = "startup_file_name";
@@ -163,7 +164,44 @@ final class EngineBoot {
         for (int i = 0; i < n; i++) {
             sb.append("  at ").append(frames[i]).append('\n');
         }
-        AppFiles.writeUtf8(new File(context.getFilesDir(), "last_crash.txt"), sb.toString());
+        AppFiles.writeUtf8(new File(context.getFilesDir(), CRASH_FILE), sb.toString());
+    }
+
+    static String consumeLastCrash(Context context) {
+        if (context == null) {
+            return null;
+        }
+        File file = new File(context.getFilesDir(), CRASH_FILE);
+        if (!file.isFile() || file.length() <= 0) {
+            return null;
+        }
+        if (System.currentTimeMillis() - file.lastModified() > 5 * 60 * 1000L) {
+            file.delete();
+            return null;
+        }
+        String text = readUtf8Limited(file, 1800);
+        file.delete();
+        if (text == null || text.trim().isEmpty()) {
+            return null;
+        }
+        return text.trim();
+    }
+
+    private static String readUtf8Limited(File file, int maxChars) {
+        try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
+            byte[] buf = new byte[Math.min((int) Math.min(file.length(), maxChars * 4L), 8192)];
+            int n = in.read(buf);
+            if (n <= 0) {
+                return null;
+            }
+            String text = new String(buf, 0, n, StandardCharsets.UTF_8);
+            if (text.length() > maxChars) {
+                return text.substring(0, maxChars);
+            }
+            return text;
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     static void waitUntilEnginesGone(Context context, int timeoutMs) {
@@ -463,16 +501,17 @@ final class EngineBoot {
                 }
                 returningToLauncher = true;
                 try {
-                    Toast.makeText(activity, R.string.file_browser_boot_failed, Toast.LENGTH_LONG).show();
-                } catch (Throwable ignored) {
-                }
-                try {
                     DebugAgentLog.send("NAV", "EngineBoot.java:returnToLauncher", "return_to_browser",
                             new JSONObject().put("reason", reason == null ? JSONObject.NULL : reason));
                 } catch (Throwable ignored) {
                 }
                 Intent intent = new Intent(activity, FileBrowserActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                intent.putExtra(EXTRA_BOOT_FAIL, reason == null ? "" : reason);
+                String crash = consumeLastCrash(activity);
+                if (crash != null) {
+                    intent.putExtra(EXTRA_BOOT_DETAIL, crash);
+                }
                 activity.startActivity(intent);
                 activity.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
                 activity.finish();

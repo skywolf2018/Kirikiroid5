@@ -2,6 +2,7 @@ package org.tvp.kirikiri2;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
@@ -99,7 +100,7 @@ public class OnscripterActivity extends Activity {
             return;
         }
         EngineBoot.clearPersistedGamePath(this);
-        File font = ensureFont(gameDir);
+        File font = ensureFont(this, gameDir);
         if (font == null) {
             Toast.makeText(this, R.string.ons_need_font, Toast.LENGTH_LONG).show();
             finish();
@@ -894,7 +895,7 @@ public class OnscripterActivity extends Activity {
         }
     }
 
-    private File ensureFont(File gameDir) {
+    static File ensureFont(Context context, File gameDir) {
         if (gameDir != null) {
             String[] local = new String[] { "default.ttf", "default.ttc", "msgothic.ttc" };
             for (String name : local) {
@@ -904,24 +905,37 @@ public class OnscripterActivity extends Activity {
                 }
             }
         }
-        File out = new File(getFilesDir(), "ons_default.ttf");
+        if (context == null) {
+            return systemFont();
+        }
+        File out = new File(context.getFilesDir(), "ons_default.ttf");
         if (out.isFile() && out.length() > 1024) {
             return out;
         }
         String[] assets = new String[] { "DroidSansFallback.ttf", "default.ttf" };
         for (String name : assets) {
-            try (InputStream in = getAssets().open(name); FileOutputStream fos = new FileOutputStream(out)) {
+            File tmp = new File(out.getAbsolutePath() + ".tmp");
+            try (InputStream in = context.getAssets().open(name);
+                 FileOutputStream fos = new FileOutputStream(tmp)) {
                 byte[] buf = new byte[8192];
                 int n;
                 while ((n = in.read(buf)) > 0) {
                     fos.write(buf, 0, n);
                 }
-                if (out.length() > 1024) {
-                    return out;
-                }
+                fos.flush();
             } catch (Throwable ignored) {
+                tmp.delete();
+                continue;
             }
+            if (tmp.isFile() && tmp.length() > 1024 && tmp.renameTo(out) && out.length() > 1024) {
+                return out;
+            }
+            tmp.delete();
         }
+        return systemFont();
+    }
+
+    private static File systemFont() {
         File sys = new File("/system/fonts/NotoSansCJK-Regular.ttc");
         if (sys.isFile()) {
             return sys;

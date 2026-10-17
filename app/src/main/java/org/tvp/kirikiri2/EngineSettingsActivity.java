@@ -53,7 +53,6 @@ public class EngineSettingsActivity extends Activity {
             }
         }
         findViewById(R.id.engine_settings_back).setOnClickListener(v -> finish());
-        findViewById(R.id.engine_settings_about).setOnClickListener(v -> AboutApp.open(this));
         GestureNav.preferVerticalScroll(scroll);
         rebuild();
     }
@@ -100,9 +99,6 @@ public class EngineSettingsActivity extends Activity {
         addOnsFontAuto();
         addOnsFontScale();
         addInfo(getString(R.string.engine_settings_ons_hint));
-        addSection(R.string.about_settings);
-        View aboutRow = addRow(getString(R.string.about_version_label), AboutApp.versionName(this));
-        aboutRow.setOnClickListener(v -> AboutApp.open(this));
         if (scroll != null) {
             scroll.post(() -> scroll.scrollTo(0, keepY));
         }

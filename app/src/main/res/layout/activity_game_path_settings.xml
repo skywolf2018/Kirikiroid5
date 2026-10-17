@@ -68,21 +68,6 @@
                         android:textColor="#111111"
                         android:textSize="18sp"
                         android:textStyle="bold" />
-
-                    <Button
-                        android:id="@+id/game_path_about"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_home_outline"
-                        android:elevation="0dp"
-                        android:foreground="@null"
-                        android:minHeight="44dp"
-                        android:minWidth="64dp"
-                        android:stateListAnimator="@null"
-                        android:text="@string/about_settings"
-                        android:textAllCaps="false"
-                        android:textColor="#111111"
-                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <TextView

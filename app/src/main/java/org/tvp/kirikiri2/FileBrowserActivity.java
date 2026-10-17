@@ -135,6 +135,14 @@ public class FileBrowserActivity extends Activity {
         ImageView homeBg = findViewById(R.id.home_background);
         SettingsBackground.apply(homeBg);
         refreshHome();
+        consumeBootFail(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        consumeBootFail(intent);
     }
 
     @Override
@@ -376,11 +384,29 @@ public class FileBrowserActivity extends Activity {
             @Override
             public void run() {
                 EngineBoot.stopEnginesForRelaunch(FileBrowserActivity.this);
+                String prepError = null;
+                try {
+                    if (onsDir != null) {
+                        GameSaves.prepareOns(FileBrowserActivity.this, onsDir);
+                        if (OnscripterActivity.ensureFont(FileBrowserActivity.this, onsDir) == null) {
+                            prepError = "need_font";
+                        }
+                    } else if (startup != null) {
+                        GameSaves.prepareKrkr(FileBrowserActivity.this, startup);
+                    }
+                } catch (Throwable t) {
+                    prepError = "prepare";
+                }
+                final String error = prepError;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (seq != launchSeq || isFinishing() || !launching) {
                             engineStartArmed = false;
+                            return;
+                        }
+                        if (error != null) {
+                            failLaunch(error);
                             return;
                         }
                         startEngineActivity(onsDir, startup);
@@ -397,12 +423,12 @@ public class FileBrowserActivity extends Activity {
             return;
         }
         if (EngineBoot.anyEngineStillRunning(this)) {
-            failLaunch();
+            failLaunch("busy");
             return;
         }
         if (onsDir != null) {
             if (!EngineBoot.isValidOnsPath(onsDir.getAbsolutePath())) {
-                failLaunch();
+                failLaunch("invalid_ons");
                 return;
             }
             EngineBoot.clearPersistedGamePath(this);
@@ -417,7 +443,7 @@ public class FileBrowserActivity extends Activity {
                 startActivity(ons);
                 overridePendingTransition(0, 0);
             } catch (Throwable t) {
-                failLaunch();
+                failLaunch("start_activity");
             }
             return;
         }
@@ -439,13 +465,82 @@ public class FileBrowserActivity extends Activity {
             startActivity(intent);
             overridePendingTransition(0, 0);
         } catch (Throwable t) {
-            failLaunch();
+            failLaunch("start_activity");
         }
     }
 
-    private void failLaunch() {
+    private void failLaunch(String reason) {
         resetLaunchState();
-        Toast.makeText(this, R.string.file_browser_boot_failed, Toast.LENGTH_LONG).show();
+        showBootFail(mapBootReason(reason), null);
+    }
+
+    private void consumeBootFail(Intent intent) {
+        if (isFinishing()) {
+            return;
+        }
+        String reason = intent == null ? null : intent.getStringExtra(EngineBoot.EXTRA_BOOT_FAIL);
+        String detail = intent == null ? null : intent.getStringExtra(EngineBoot.EXTRA_BOOT_DETAIL);
+        if (intent != null) {
+            intent.removeExtra(EngineBoot.EXTRA_BOOT_FAIL);
+            intent.removeExtra(EngineBoot.EXTRA_BOOT_DETAIL);
+        }
+        if (reason == null || reason.isEmpty()) {
+            detail = EngineBoot.consumeLastCrash(this);
+            if (detail == null) {
+                return;
+            }
+            reason = "crash";
+        } else {
+            EngineBoot.consumeLastCrash(this);
+        }
+        showBootFail(mapBootReason(reason), detail);
+    }
+
+    private String mapBootReason(String reason) {
+        if (reason == null) {
+            return getString(R.string.file_browser_boot_failed);
+        }
+        if ("need_font".equals(reason)) {
+            return getString(R.string.ons_need_font);
+        }
+        if ("invalid_ons".equals(reason)) {
+            return getString(R.string.ons_need_script);
+        }
+        if ("busy".equals(reason)) {
+            return getString(R.string.file_browser_switch_wait);
+        }
+        if ("missing_or_invalid_path".equals(reason) || reason.contains("invalid")) {
+            return getString(R.string.file_browser_boot_invalid);
+        }
+        if (reason.contains("gl_dead")) {
+            return getString(R.string.file_browser_boot_gl);
+        }
+        if (reason.contains("boot_timeout") || reason.contains("startup")
+                || "engine_entry_not_loaded".equals(reason)) {
+            return getString(R.string.file_browser_boot_timeout);
+        }
+        if ("crash".equals(reason)) {
+            return getString(R.string.file_browser_boot_crash);
+        }
+        if ("prepare".equals(reason) || "start_activity".equals(reason)) {
+            return getString(R.string.file_browser_boot_engine);
+        }
+        return getString(R.string.file_browser_boot_failed) + "\n" + reason;
+    }
+
+    private void showBootFail(String message, String detail) {
+        if (isFinishing()) {
+            return;
+        }
+        String body = message == null ? getString(R.string.file_browser_boot_failed) : message;
+        if (detail != null && !detail.isEmpty()) {
+            body = body + "\n\n" + detail;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.file_browser_boot_failed)
+                .setMessage(body)
+                .setPositiveButton(R.string.msgbox_btn_ok, null)
+                .show();
     }
 
     private void resetLaunchState() {

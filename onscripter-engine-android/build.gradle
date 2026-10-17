@@ -6,6 +6,7 @@ android {
     namespace 'com.onscripter'
     compileSdk 35
     ndkVersion "27.0.12077973"
+    ndkPath "F:\\Android\\SDK\\ndk\\27.0.12077973"
 
     defaultConfig {
         minSdk 21

@@ -174,6 +174,11 @@
     <string name="file_browser_tap_scan_result">请点击列表中的游戏启动</string>
     <string name="file_browser_invalid_archive">启动文件过小或已损坏，请进入完整游戏目录后再启动</string>
     <string name="file_browser_boot_failed">无法启动游戏，已返回主页</string>
+    <string name="file_browser_boot_invalid">启动路径无效或不是可识别的游戏</string>
+    <string name="file_browser_boot_engine">引擎进程未能启动</string>
+    <string name="file_browser_boot_timeout">游戏启动超时，已返回主页</string>
+    <string name="file_browser_boot_gl">画面未能初始化，已返回主页</string>
+    <string name="file_browser_boot_crash">游戏异常退出。下面是本次记录：</string>
     <string name="file_browser_switch_wait">请先退出当前游戏，再切换到另一部</string>
     <string name="file_browser_pick_engine">此目录同时含 NScripter 与 Kirikiri 资源，请选择引擎</string>
     <string name="file_browser_engine_ons">NScripter</string>
